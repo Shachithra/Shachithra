@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="305" height="84" viewBox="0 0 305 84" role="img" aria-label="Email — Get in touch">
+<title>Email — Get in touch</title>
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,d09GMgABAAAAAARoABAAAAAACSwAAAQOAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhxaBmA/U1RBVF4AZBEICoYYhSELHgABNgIkAzgEIAWEPgcgDAcbewfIngPuziIsmBYSBKEw5C8p87YA/xjB9/71/732npl37zkPVCg5VKiUDiIoiIjKyQ9G9E/7ufc3xGSqiM0F1eNzE7t9Q0KFJp66h46nDPc/N1yaWUgzu/vbEnicWIqEbNZ5pEbqJPofgB32xOX0x8oC3LgBo4yjsZaNbVG2NoUR5HtS1AWYWBgtsWiNtTsxkL/WRQk0BCRZyEJVVWigFAKFjgZQk4LxJahRgf//g0BhEC/RyHLJ5pAvQRNi0UJMEqv7WzJX9IrNhC5ADQKBFRBYl6hJ4vRYJS2jTqT80qG0DMDMZQCxBkbCDZCo5wmHDzRjAoB7uhLyP3/Pyf9QA7vGqFOfvCL1Tt/oqlIIdRJaEqMn0fZ0hqewYQsqUE2E3rpUyUKKpgCBjBSVOEG6hVRfGGsA4gFIyDvrAt+3wjygqRZidBVCw7II4X8tSkYJf113w8vT3dWx4HlCrLlfE9AYdAQa4jtiJNAWaDnTK5ktC0kSOTh7z86tQnfR1bzS3ryETt9fRt756lV5+MULxc6XxaHn0o4X5eFXEUWUdjx/Po6Eb3FxlsCa9ChHAi9o2Et61MW+MrbqolFZLSn77hwPSUU+okMZZS6iUSo52QR+mr2t1jW0S65k3Hm6upGNRi6i9AHJRdpRltY3DeXlpdn6zzcdeqR23q0/fBt23DLnvXtW2sOod8wFJyFkd4RyccMJxCYRdM5Uotsk0J3WfuH3AcrzR2KzyftWhnLtZdxovM9h0dINBfC8ZBLnSTVJlAdhbHWM4zDo6z17o7SnHYF2sRYrURfQyrh4g/wO+n9g1Uzi59RkihBwKmh6BtOw6q11Kduc4CIYWER4jd3I2FRgeTDdO7C84G33Xkg9v76NbfW2Zmh+BNT9+gbe3ceA55BPWGnzhaclzlJwZUN0n7sjr00kUAxPBZmpyVjA97Bwe9i4/S54r4+Vj9uYrn6XKaOdjR2nZnA8GE77WMSVQX9guOn2tsPhttfdxES9VaGmURM6sgqLQRqQa51jAmlI5ayn//WbjPq1Judv4d3Ti1ew/9vHP/05/F+f1sSfoyaB4POa07IR4m+4BVA8TeO2ZsMF19BlcKvech2cBDduCfCVQGMn1bmktudhWULpkCwq9bjlj5IZOvplJo09ZGajnDMrBkoxq9qLM2r6k7EEDbWuqOxhiSZ9aPFPNVWHBYgipCSChxRk0VZhWWkZvCiM58VCsko4CUQJYbQASxMUIKwVGIuTRZRIjDAZYWVdb5JwAZLMFe1lE+VlOz27VviJ6T5E2Qn2jQmJEZbQI7HUAnERd+41h0XkYPTaXh4CXgbBztJp9nw9XhlnhplZWhYvQ7DPhEYUmU9o1PzegJaYJ9r/2AgQkq/F/3tXcRQA) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAPIABAAAAAAB3AAAANuAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVEwATBEICoNIgn8LFAABNgIkAyQEIAWEJgcgDAcb/QXILgacMou+EjbmKEnZuhGfP40P50TOm4uH79d6O/d1f+qZADCpWAKHOpGpKEbJZFetUPTza+79O8TkNtR0ZhYqYiEuYSWYZm00eHg58/2Wmoo3fsYrVIHRMpDqDtFNFy/oTpzg4v2p2Rba/2X5hf2PUzWPEoJ8DHgwhrn4GtVlpbGmFajkpambWiro1oL1ClrBOnd3zpaQ1MpB7XCIJWmPCxEoA5IkZEKFSiFQaKmlmDg8uQgRcvgfQKAw0HjY5P3EjiIXQhxi4fwEoeB/EIpZsVNE40MEApEDqk+plISQydNS7Fwo6VSaAcxoy2M11MdYgEQNloa/N30CcNEQQfm/3ZD9E5UExIU/96TO2He0VSGEagkNJXSU9rPYcgRsO1D4KF5oKJcJKeoCBBJEZXoA0lKA9DdIyNBQJtBQbigK1ZJkEgoOQQLC8LNyzVMmCMuE+J94mEN9VOFg53mgKRouIlmocmJ+uVV0UadrTKmiljKoWnS8Q5Yv0dE++3WU92VG1Bc5i+8TFEUUPcwfl0/3CBWnHoD5EY1KWRG1UkmtU5/vAmryAw+ja6UKDHW1fNiJtHXTLlsU2cHLUcdLT7vDe4mWx9Gnh2BeV5+CdTxqys/43CGA32qJsjY5x1uheWpKO6vKFqa1EVOajR2GnL6s0OymDO9aGyGtahrf1GPAVfxcWDIJk/vrgZsk/8ZlKZjH2Ypes023r0iquuaR8872QWPDHE+N3i1llbUjXXPJT/2aFQ0dE33Hwr1sY3rjQMu95Xs5hvQmAteoYukcbEcKdo4vwzpDjkrV9WVlQ5gJUm+8fjkmkAaHTEDWaTvxnX8RePYX/Phewdzf+//ObJNW4J9+thiCjwukpRNuS5wACMdq0lJYT1hFq3gS2Z/UiO8CNU6LcEOY/rBMQskpuMhr8MCHUGjpBSXVHlBmsGOU62wtVWhuMl+po/aCoKwxVar2gOooK36julBgPhEBCqExchR8HDQrGDhY2OTGMcj1k6LgEJKZIiIkUmU8ET66ZQxSMhwiQoT+euuvn35Knwgsoa9O3QjT9eu4qNLw5zsHiIhpSK0kCP31rcG2Fg5gjPBgcC5pSHAx0LSN4yjIsYnshghdT34hcmIy7froYwsOOTYFqmobiAjU0Lg1FqNlMqzs/9Qj5N+J3D3kAgA=) format('woff2');}
+svg { font-family: 'JetBrains Mono', monospace; }
+
+    .lk-sq { transform-box: fill-box; transform-origin: center; animation: lk-pop 11.55s cubic-bezier(0.22,1,0.36,1) infinite backwards; }
+    .lk-txt { animation: lk-in 11.55s cubic-bezier(0.22,1,0.36,1) infinite backwards; animation-delay: 0.2s; }
+    .ls0 { animation-delay: 0.05s; }
+    .ls1 { animation-delay: 0.25s; }
+    .ls2 { animation-delay: 0.37s; }
+    .ls3 { animation-delay: 0.49s; }
+    @keyframes lk-pop {
+      0%, 1% { opacity: 0; transform: scale(0.2); }
+      8%, 88% { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0.25); }
+    }
+    @keyframes lk-in {
+      0%, 1% { opacity: 0; transform: translateX(-6px); }
+      8%, 88% { opacity: 1; transform: translateX(0); }
+      94%, 100% { opacity: 0; transform: translateX(4px); }
+    }
+  
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+    <rect x="0.5" y="0.5" width="304" height="83" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1" />
+    <g class="lk-sq ls0">
+      <rect x="18" y="18" width="48" height="48" rx="10" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+      <g transform="translate(30.00, 30.00) scale(1.0000)" fill="none" stroke="#E1141A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5" />
+    <path d="M3.5 7l8.5 6 8.5-6" /></g>
+    </g>
+    <g class="lk-txt">
+      <text x="80" y="38" font-size="15" font-weight="700" fill="#FBF3EC">Email</text>
+      <text x="80" y="57" font-size="11.5" font-weight="400" fill="#A98F8B">Get in touch</text>
+    </g>
+    <g>
+      <rect class="lk-sq ls1" x="271" y="30" width="6" height="6" rx="1.5" fill="#9A1218" />
+      <rect class="lk-sq ls2" x="277" y="36" width="6" height="6" rx="1.5" fill="#E1141A" />
+      <rect class="lk-sq ls3" x="271" y="42" width="6" height="6" rx="1.5" fill="#9A1218" />
+    </g>
+  
+</svg>

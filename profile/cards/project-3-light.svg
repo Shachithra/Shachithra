@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="204" viewBox="0 0 630 204" role="img" aria-label="lanka-transit-live — Interactive route explorer and live schedule visualizer built for commuters in Colombo.">
+<title>lanka-transit-live — Interactive route explorer and live schedule visualizer built for commuters in Colombo.</title>
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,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) format('woff2');}
+svg { font-family: 'JetBrains Mono', monospace; }
+
+    .pr-sq { transform-box: fill-box; transform-origin: center; animation: pr-pop 11.8s cubic-bezier(0.22,1,0.36,1) infinite backwards; }
+    .pr-txt { animation: pr-in 11.8s cubic-bezier(0.22,1,0.36,1) infinite backwards; animation-delay: 0.25s; }
+    .pr-tag { transform-box: fill-box; transform-origin: center; animation: pr-pop 11.8s cubic-bezier(0.22,1,0.36,1) infinite backwards; }
+    .pq0{animation-delay:0.00s;}.pq1{animation-delay:0.08s;}.pq2{animation-delay:0.16s;}.pq3{animation-delay:0.24s;}.pq4{animation-delay:0.32s;}.pq5{animation-delay:0.40s;}.pq6{animation-delay:0.48s;}.pq7{animation-delay:0.56s;}
+    .pt0{animation-delay:0.55s;}.pt1{animation-delay:0.69s;}.pt2{animation-delay:0.83s;}
+    @keyframes pr-pop {
+      0%, 1% { opacity: 0; transform: scale(0.25); }
+      8%, 88% { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0.3); }
+    }
+    @keyframes pr-in {
+      0%, 1% { opacity: 0; transform: translateY(6px); }
+      8%, 88% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(3px); }
+    }
+  
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+    <rect x="0.5" y="0.5" width="629" height="203" rx="16" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1" />
+    <g transform="translate(32.00, 28.00) scale(0.8333)" fill="none" stroke="#E1141A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14l-4-2.5L10 20V6" />
+    <path d="M5 4v14a2 2 0 0 0 2 2h3" />
+    <path d="M5 15h5" /></g>
+    <text class="pr-txt" x="62" y="44" font-size="18" font-weight="700" fill="#1E0B0C">lanka-transit-live</text>
+    <g><rect class="pr-sq pq0" x="548" y="24" width="9" height="9" rx="2.2" fill="#F08A80" /><rect class="pr-sq pq1" x="561" y="24" width="9" height="9" rx="2.2" fill="#E1141A" /><rect class="pr-sq pq2" x="574" y="24" width="9" height="9" rx="2.2" fill="#9A0B10" /><rect class="pr-sq pq3" x="587" y="24" width="9" height="9" rx="2.2" fill="#F1E2DD" /><rect class="pr-sq pq4" x="548" y="37" width="9" height="9" rx="2.2" fill="#F7C6BF" /><rect class="pr-sq pq5" x="561" y="37" width="9" height="9" rx="2.2" fill="#F08A80" /><rect class="pr-sq pq6" x="574" y="37" width="9" height="9" rx="2.2" fill="#E1141A" /><rect class="pr-sq pq7" x="587" y="37" width="9" height="9" rx="2.2" fill="#9A0B10" /></g>
+
+    <g class="pr-txt">
+      <text x="32" y="84" font-size="13.5" font-weight="400" fill="#7A5E5A">Interactive route explorer and live schedule visualizer built</text><text x="32" y="106" font-size="13.5" font-weight="400" fill="#7A5E5A">for commuters in Colombo.</text>
+    </g>
+
+    <line x1="32" y1="132" x2="598" y2="132" stroke="#EAD3CC" stroke-width="1" />
+
+    <g class="pr-txt">
+      <rect x="32" y="154" width="11" height="11" rx="3" fill="#F1E05A" />
+      <text x="50" y="164" font-size="13" font-weight="400" fill="#1E0B0C">JavaScript</text>
+    </g>
+    <g>
+        <g class="pr-tag pt0">
+          <rect x="152" y="148" width="57.0" height="24" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1" />
+          <text x="180.5" y="164" font-size="11.5" font-weight="400" text-anchor="middle" fill="#7A5E5A">react</text>
+        </g>
+      
+        <g class="pr-tag pt1">
+          <rect x="217" y="148" width="71.8" height="24" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1" />
+          <text x="252.9" y="164" font-size="11.5" font-weight="400" text-anchor="middle" fill="#7A5E5A">leaflet</text>
+        </g>
+      
+        <g class="pr-tag pt2">
+          <rect x="296.8" y="148" width="79.2" height="24" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1" />
+          <text x="336.4" y="164" font-size="11.5" font-weight="400" text-anchor="middle" fill="#7A5E5A">tailwind</text>
+        </g>
+      </g>
+  
+</svg>

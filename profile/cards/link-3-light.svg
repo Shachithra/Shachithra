@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="305" height="84" viewBox="0 0 305 84" role="img" aria-label="Portfolio — shachithra.dev">
+<title>Portfolio — shachithra.dev</title>
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAPoABAAAAAAB/AAAAOOAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhxaBmA/U1RBVEwAZBEICoQcgz0LGAABNgIkAywEIAWEJgcgDAcbYQbIrgpsY/hYhfgrUqMMRVRZG+LzyjE7YQTRWlk9e7wPGCRFoJBQkQVycYmOIhQqQoYlsaPr92uLmP+5pGLYiT5OrCE6HbqHpFpJlAj9X+ZfGB7o3L8b7kBmA5pF0mhegmUjqZ8YAgWaBf77HyAWdiXl2/Onao6SiM2HAQ/GONY5dA2qpbFStxWo5GMsK36hYrlW04pjZ+K1pMN8WqAOkGRCCJlMKKpCVtR0M69lyjSzG7oV4L8gUDOSUmvHfmzPSqUAg4gli0wY9A5CBCbMFXv2r+WgG+GhAKjkStLmhwtpRXpKkXRWWQHMjlbHOsyYABJVtjn8RWZNAnCdBSrZn39nsj8xsBe0XPvdkAak5+ilQwgVCW1a0U/r8e2pSgt2HlnJtTQKbdplQoomgECCKKWnSCtA+gISMrRpE2jTbgHQZFgbFkhIy0FKKv9VatzUWFobdNoCLpj+VyPIQQeghqtwDzoBbQCkgR7tztzw4vpqW62xpaFDa39ezM9dLpw+n9VayrLiSZw5EinPapHX32SudnYFS6c8GpL1CSr1Z69X4Syc3uS5jdzVM3JbxI1DuXHj2Wf3OH2QxVw+4UxbDrWmTKo/Oz2TR76w/bTM7T67tYI79Aobp9dznz/t4YnW1SpxPMsz1KaPjpn/I0b+jTwGP01f90kc89hOi7n2rOPC34OnE5gPvU9e1vr1jUNs2gtIFDvn7uZBA7+IW7w6CKkybRubv6w8jNzlBFuri+dExREXn5pjJtiHo7YyGVXOIbRHB9TSS7aAw9YaiOdX8Ds9R6XpDAPHD6n5fp9l+PhgOzk5OdWnppGsk4OQzgy437v37YDgbWmAdpTUWrK144A5IA3OWvSEFqTRhaPrn919Q2N+V7LsHbw4Lsbg8ef+P9Qzrc4+CCUJBP84mVZ0CG8eoIVdzdMKQQ4LuEYz5qBF9JtIwHMCuStU3KW0TCaT4IGzZKJQxVPeklHo5puSiqeUGW2fCgZYpqIutFpJPzhdUKcDlVQ8pUZ1ar9Rk14sguStKDCoWJGTtsYnLi0ppcIorkKpZEVaQZkFUoBQKCE567ziSsrSkAIMExUTA2NiAqM8Fhg6dCJGSqINfbD75RtVkA1Npau4DxaheymMu4J4DwecZ1eCZMStTZ2nUFWRgpQGRfBLpio24BQhGpqktM4PqVpFtQbJo+l+aVesELSxrf0PEwjOh+L/VrgAAA==) format('woff2');}
+svg { font-family: 'JetBrains Mono', monospace; }
+
+    .lk-sq { transform-box: fill-box; transform-origin: center; animation: lk-pop 11.20s cubic-bezier(0.22,1,0.36,1) infinite backwards; }
+    .lk-txt { animation: lk-in 11.20s cubic-bezier(0.22,1,0.36,1) infinite backwards; animation-delay: 0.2s; }
+    .ls0 { animation-delay: 0.05s; }
+    .ls1 { animation-delay: 0.25s; }
+    .ls2 { animation-delay: 0.37s; }
+    .ls3 { animation-delay: 0.49s; }
+    @keyframes lk-pop {
+      0%, 1% { opacity: 0; transform: scale(0.2); }
+      8%, 88% { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0.25); }
+    }
+    @keyframes lk-in {
+      0%, 1% { opacity: 0; transform: translateX(-6px); }
+      8%, 88% { opacity: 1; transform: translateX(0); }
+      94%, 100% { opacity: 0; transform: translateX(4px); }
+    }
+  
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+    <rect x="0.5" y="0.5" width="304" height="83" rx="16" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1" />
+    <g class="lk-sq ls0">
+      <rect x="18" y="18" width="48" height="48" rx="10" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1" />
+      <g transform="translate(30.00, 30.00) scale(1.0000)" fill="none" stroke="#E1141A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18" />
+    <path d="M12 3a13.5 13.5 0 0 1 0 18" />
+    <path d="M12 3a13.5 13.5 0 0 0 0 18" /></g>
+    </g>
+    <g class="lk-txt">
+      <text x="80" y="38" font-size="15" font-weight="700" fill="#1E0B0C">Portfolio</text>
+      <text x="80" y="57" font-size="11.5" font-weight="400" fill="#7A5E5A">shachithra.dev</text>
+    </g>
+    <g>
+      <rect class="lk-sq ls1" x="271" y="30" width="6" height="6" rx="1.5" fill="#F08A80" />
+      <rect class="lk-sq ls2" x="277" y="36" width="6" height="6" rx="1.5" fill="#E1141A" />
+      <rect class="lk-sq ls3" x="271" y="42" width="6" height="6" rx="1.5" fill="#F08A80" />
+    </g>
+  
+</svg>

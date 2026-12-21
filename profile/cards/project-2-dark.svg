@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="204" viewBox="0 0 630 204" role="img" aria-label="taskflow-api — Event-driven workspace backend with JWT auth, WebSocket updates, and Redis job queues.">
+<title>taskflow-api — Event-driven workspace backend with JWT auth, WebSocket updates, and Redis job queues.</title>
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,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) format('woff2');}
+svg { font-family: 'JetBrains Mono', monospace; }
+
+    .pr-sq { transform-box: fill-box; transform-origin: center; animation: pr-pop 11.4s cubic-bezier(0.22,1,0.36,1) infinite backwards; }
+    .pr-txt { animation: pr-in 11.4s cubic-bezier(0.22,1,0.36,1) infinite backwards; animation-delay: 0.25s; }
+    .pr-tag { transform-box: fill-box; transform-origin: center; animation: pr-pop 11.4s cubic-bezier(0.22,1,0.36,1) infinite backwards; }
+    .pq0{animation-delay:0.00s;}.pq1{animation-delay:0.08s;}.pq2{animation-delay:0.16s;}.pq3{animation-delay:0.24s;}.pq4{animation-delay:0.32s;}.pq5{animation-delay:0.40s;}.pq6{animation-delay:0.48s;}.pq7{animation-delay:0.56s;}
+    .pt0{animation-delay:0.55s;}.pt1{animation-delay:0.69s;}.pt2{animation-delay:0.83s;}
+    @keyframes pr-pop {
+      0%, 1% { opacity: 0; transform: scale(0.25); }
+      8%, 88% { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0.3); }
+    }
+    @keyframes pr-in {
+      0%, 1% { opacity: 0; transform: translateY(6px); }
+      8%, 88% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(3px); }
+    }
+  
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+    <rect x="0.5" y="0.5" width="629" height="203" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1" />
+    <g transform="translate(32.00, 28.00) scale(0.8333)" fill="none" stroke="#E1141A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14l-4-2.5L10 20V6" />
+    <path d="M5 4v14a2 2 0 0 0 2 2h3" />
+    <path d="M5 15h5" /></g>
+    <text class="pr-txt" x="62" y="44" font-size="18" font-weight="700" fill="#FBF3EC">taskflow-api</text>
+    <g><rect class="pr-sq pq0" x="548" y="24" width="9" height="9" rx="2.2" fill="#5A0D12" /><rect class="pr-sq pq1" x="561" y="24" width="9" height="9" rx="2.2" fill="#9A1218" /><rect class="pr-sq pq2" x="574" y="24" width="9" height="9" rx="2.2" fill="#E1141A" /><rect class="pr-sq pq3" x="587" y="24" width="9" height="9" rx="2.2" fill="#FF5A5E" /><rect class="pr-sq pq4" x="548" y="37" width="9" height="9" rx="2.2" fill="#24100F" /><rect class="pr-sq pq5" x="561" y="37" width="9" height="9" rx="2.2" fill="#5A0D12" /><rect class="pr-sq pq6" x="574" y="37" width="9" height="9" rx="2.2" fill="#9A1218" /><rect class="pr-sq pq7" x="587" y="37" width="9" height="9" rx="2.2" fill="#E1141A" /></g>
+
+    <g class="pr-txt">
+      <text x="32" y="84" font-size="13.5" font-weight="400" fill="#A98F8B">Event-driven workspace backend with JWT auth, WebSocket updates,</text><text x="32" y="106" font-size="13.5" font-weight="400" fill="#A98F8B">and Redis job queues.</text>
+    </g>
+
+    <line x1="32" y1="132" x2="598" y2="132" stroke="#2E1A1C" stroke-width="1" />
+
+    <g class="pr-txt">
+      <rect x="32" y="154" width="11" height="11" rx="3" fill="#3178C6" />
+      <text x="50" y="164" font-size="13" font-weight="400" fill="#FBF3EC">TypeScript</text>
+    </g>
+    <g>
+        <g class="pr-tag pt0">
+          <rect x="152" y="148" width="64.4" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+          <text x="184.2" y="164" font-size="11.5" font-weight="400" text-anchor="middle" fill="#A98F8B">nodejs</text>
+        </g>
+      
+        <g class="pr-tag pt1">
+          <rect x="224.4" y="148" width="71.8" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+          <text x="260.3" y="164" font-size="11.5" font-weight="400" text-anchor="middle" fill="#A98F8B">express</text>
+        </g>
+      
+        <g class="pr-tag pt2">
+          <rect x="304.20000000000005" y="148" width="57.0" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+          <text x="332.7" y="164" font-size="11.5" font-weight="400" text-anchor="middle" fill="#A98F8B">redis</text>
+        </g>
+      </g>
+  
+</svg>

@@ -1,0 +1,147 @@
+{
+  "github": {
+    "username": "Shachithra",
+    "displayName": "W.S.C Senanayake"
+  },
+  "header": {
+    "name": "Shachithra",
+    "role": "Full stack developer",
+    "location": "Colombo, Sri Lanka",
+    "photo": "avatar.jpg",
+    "photoCrop": {
+      "x": 0.27,
+      "y": 0.215,
+      "size": 0.29
+    }
+  },
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondaryText": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondaryText": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  },
+  "about": {
+    "title": "git log --graph --oneline --decorate",
+    "commits": [
+      {
+        "message": "feat: building scalable full-stack web apps end to end",
+        "date": "2026-12"
+      },
+      {
+        "message": "arch: designing clean APIs, relational schemas, and crisp UIs",
+        "date": "2026-08"
+      },
+      {
+        "message": "perf: shipping fast TypeScript, React, and Node.js systems",
+        "date": "2026-04"
+      },
+      {
+        "message": "ops: containerizing services and automating CI/CD pipelines",
+        "date": "2025-11"
+      },
+      {
+        "message": "init: coding from Colombo, Sri Lanka — W.S.C Senanayake",
+        "date": "2025-01"
+      }
+    ]
+  },
+  "stack": {
+    "title": "Tech Stack",
+    "columns": 8,
+    "items": [
+      { "name": "TypeScript", "icon": "typescript" },
+      { "name": "JavaScript", "icon": "javascript" },
+      { "name": "React", "icon": "react" },
+      { "name": "Next.js", "icon": "nextdotjs" },
+      { "name": "Node.js", "icon": "nodedotjs" },
+      { "name": "Express", "icon": "express" },
+      { "name": "Tailwind", "icon": "tailwindcss" },
+      { "name": "HTML5", "icon": "html5" },
+      { "name": "PostgreSQL", "icon": "postgresql" },
+      { "name": "MongoDB", "icon": "mongodb" },
+      { "name": "Redis", "icon": "redis" },
+      { "name": "Prisma", "icon": "prisma" },
+      { "name": "Docker", "icon": "docker" },
+      { "name": "Git", "icon": "git" },
+      { "name": "Python", "icon": "python" },
+      { "name": "Linux", "icon": "linux" }
+    ]
+  },
+  "projects": {
+    "title": "Featured Projects",
+    "items": [
+      {
+        "repo": "pulse-commerce",
+        "description": "Full-stack storefront with real-time inventory, role-based admin dashboard, and Stripe checkout.",
+        "language": "TypeScript",
+        "languageColor": "#3178C6",
+        "tags": ["nextjs", "prisma", "postgresql"],
+        "url": "https://github.com/Shachithra"
+      },
+      {
+        "repo": "taskflow-api",
+        "description": "Event-driven workspace backend with JWT auth, WebSocket updates, and Redis job queues.",
+        "language": "TypeScript",
+        "languageColor": "#3178C6",
+        "tags": ["nodejs", "express", "redis"],
+        "url": "https://github.com/Shachithra"
+      },
+      {
+        "repo": "lanka-transit-live",
+        "description": "Interactive route explorer and live schedule visualizer built for commuters in Colombo.",
+        "language": "JavaScript",
+        "languageColor": "#F1E05A",
+        "tags": ["react", "leaflet", "tailwind"],
+        "url": "https://github.com/Shachithra"
+      },
+      {
+        "repo": "devgrid-profile",
+        "description": "Zero-framework SVG card generator turning GitHub stats and portraits into animated pixel grids.",
+        "language": "JavaScript",
+        "languageColor": "#F1E05A",
+        "tags": ["svg", "nodejs", "github-actions"],
+        "url": "https://github.com/Shachithra/W.-S.-C-Senanayake"
+      }
+    ]
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "sublabel": "@Shachithra",
+      "icon": "github",
+      "url": "https://github.com/Shachithra"
+    },
+    {
+      "label": "LinkedIn",
+      "sublabel": "W.S.C Senanayake",
+      "icon": "linkedin",
+      "url": "https://linkedin.com/in/shachithra"
+    },
+    {
+      "label": "Portfolio",
+      "sublabel": "shachithra.dev",
+      "icon": "globe",
+      "url": "https://github.com/Shachithra"
+    },
+    {
+      "label": "Email",
+      "sublabel": "Get in touch",
+      "icon": "mail",
+      "url": "mailto:shachithra@example.com"
+    }
+  ],
+  "footer": {
+    "command": "git push origin main",
+    "status": "Everything up-to-date"
+  }
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="204" viewBox="0 0 630 204" role="img" aria-label="pulse-commerce — Full-stack storefront with real-time inventory, role-based admin dashboard, and Stripe checkout.">
+<title>pulse-commerce — Full-stack storefront with real-time inventory, role-based admin dashboard, and Stripe checkout.</title>
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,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) format('woff2');}
+svg { font-family: 'JetBrains Mono', monospace; }
+
+    .pr-sq { transform-box: fill-box; transform-origin: center; animation: pr-pop 11.0s cubic-bezier(0.22,1,0.36,1) infinite backwards; }
+    .pr-txt { animation: pr-in 11.0s cubic-bezier(0.22,1,0.36,1) infinite backwards; animation-delay: 0.25s; }
+    .pr-tag { transform-box: fill-box; transform-origin: center; animation: pr-pop 11.0s cubic-bezier(0.22,1,0.36,1) infinite backwards; }
+    .pq0{animation-delay:0.00s;}.pq1{animation-delay:0.08s;}.pq2{animation-delay:0.16s;}.pq3{animation-delay:0.24s;}.pq4{animation-delay:0.32s;}.pq5{animation-delay:0.40s;}.pq6{animation-delay:0.48s;}.pq7{animation-delay:0.56s;}
+    .pt0{animation-delay:0.55s;}.pt1{animation-delay:0.69s;}.pt2{animation-delay:0.83s;}
+    @keyframes pr-pop {
+      0%, 1% { opacity: 0; transform: scale(0.25); }
+      8%, 88% { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0.3); }
+    }
+    @keyframes pr-in {
+      0%, 1% { opacity: 0; transform: translateY(6px); }
+      8%, 88% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(3px); }
+    }
+  
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+    <rect x="0.5" y="0.5" width="629" height="203" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1" />
+    <g transform="translate(32.00, 28.00) scale(0.8333)" fill="none" stroke="#E1141A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14l-4-2.5L10 20V6" />
+    <path d="M5 4v14a2 2 0 0 0 2 2h3" />
+    <path d="M5 15h5" /></g>
+    <text class="pr-txt" x="62" y="44" font-size="18" font-weight="700" fill="#FBF3EC">pulse-commerce</text>
+    <g><rect class="pr-sq pq0" x="548" y="24" width="9" height="9" rx="2.2" fill="#24100F" /><rect class="pr-sq pq1" x="561" y="24" width="9" height="9" rx="2.2" fill="#5A0D12" /><rect class="pr-sq pq2" x="574" y="24" width="9" height="9" rx="2.2" fill="#9A1218" /><rect class="pr-sq pq3" x="587" y="24" width="9" height="9" rx="2.2" fill="#E1141A" /><rect class="pr-sq pq4" x="548" y="37" width="9" height="9" rx="2.2" fill="#FF5A5E" /><rect class="pr-sq pq5" x="561" y="37" width="9" height="9" rx="2.2" fill="#24100F" /><rect class="pr-sq pq6" x="574" y="37" width="9" height="9" rx="2.2" fill="#5A0D12" /><rect class="pr-sq pq7" x="587" y="37" width="9" height="9" rx="2.2" fill="#9A1218" /></g>
+
+    <g class="pr-txt">
+      <text x="32" y="84" font-size="13.5" font-weight="400" fill="#A98F8B">Full-stack storefront with real-time inventory, role-based admin</text><text x="32" y="106" font-size="13.5" font-weight="400" fill="#A98F8B">dashboard, and Stripe checkout.</text>
+    </g>
+
+    <line x1="32" y1="132" x2="598" y2="132" stroke="#2E1A1C" stroke-width="1" />
+
+    <g class="pr-txt">
+      <rect x="32" y="154" width="11" height="11" rx="3" fill="#3178C6" />
+      <text x="50" y="164" font-size="13" font-weight="400" fill="#FBF3EC">TypeScript</text>
+    </g>
+    <g>
+        <g class="pr-tag pt0">
+          <rect x="152" y="148" width="64.4" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+          <text x="184.2" y="164" font-size="11.5" font-weight="400" text-anchor="middle" fill="#A98F8B">nextjs</text>
+        </g>
+      
+        <g class="pr-tag pt1">
+          <rect x="224.4" y="148" width="64.4" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+          <text x="256.6" y="164" font-size="11.5" font-weight="400" text-anchor="middle" fill="#A98F8B">prisma</text>
+        </g>
+      
+        <g class="pr-tag pt2">
+          <rect x="296.8" y="148" width="94.0" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+          <text x="343.8" y="164" font-size="11.5" font-weight="400" text-anchor="middle" fill="#A98F8B">postgresql</text>
+        </g>
+      </g>
+  
+</svg>
