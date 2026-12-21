@@ -9,9 +9,9 @@
     "location": "Colombo, Sri Lanka",
     "photo": "avatar.jpg",
     "photoCrop": {
-      "x": 0.27,
-      "y": 0.215,
-      "size": 0.29
+      "centerX": 0.422,
+      "centerY": 0.318,
+      "size": 0.275
     }
   },
   "theme": {

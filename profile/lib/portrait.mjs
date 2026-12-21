@@ -1,316 +1,228 @@
 import sharp from 'sharp';
 
 function hexToRgb(hex) {
-  const clean = hex.replace('#', '');
-  return [
-    parseInt(clean.slice(0, 2), 16),
-    parseInt(clean.slice(2, 4), 16),
-    parseInt(clean.slice(4, 6), 16),
-  ];
+  const c = hex.replace('#', '');
+  return [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16));
 }
 
 function rgbToHex(r, g, b) {
-  const toHex = (n) =>
-    Math.max(0, Math.min(255, Math.round(n)))
-      .toString(16)
-      .padStart(2, '0');
-  return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+  const h = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+  return `#${h(r)}${h(g)}${h(b)}`.toUpperCase();
 }
 
-function lerpColor(hexA, hexB, t) {
-  const a = hexToRgb(hexA);
-  const b = hexToRgb(hexB);
-  return rgbToHex(
-    a[0] + (b[0] - a[0]) * t,
-    a[1] + (b[1] - a[1]) * t,
-    a[2] + (b[2] - a[2]) * t
-  );
+function lerpColor(a, b, t) {
+  const x = hexToRgb(a);
+  const y = hexToRgb(b);
+  return rgbToHex(x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t);
+}
+
+function sampleRamp(stops, n) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const pos = (i / (n - 1)) * (stops.length - 1);
+    const idx = Math.min(stops.length - 2, Math.floor(pos));
+    out.push(lerpColor(stops[idx], stops[idx + 1], pos - idx));
+  }
+  return out;
 }
 
 /**
- * Samples 7 shades across the accent ramp (index 0 = darkest feature, index 6 = brightest highlight).
- * Flips the ramp direction between light and dark themes so a face ALWAYS reads as a positive portrait
- * (dark hair/eyes stay dark, lit skin/highlights stay light).
+ * 7 portrait shades, index 0 = darkest part of the photo, index 6 = brightest.
+ * Light mode: dark photo -> strongest accent (the "full" end of the light ramp).
+ * Dark mode: the ramp is flipped, bright photo -> strongest/brightest accent.
+ * Either way the face keeps its natural light/dark, so it reads as a face.
  */
-export function buildPortraitPalette(themeColors, mode) {
-  // themeColors.squares = [empty, l1, l2, l3, l4]
-  // In light mode: l1 is lightest (#F7C6BF) -> l4 is darkest (#9A0B10)
-  // In dark mode:  l1 is darkest (#5A0D12)  -> l4 is brightest (#FF5A5E)
-  const [empty, l1, l2, l3, l4] = themeColors.squares;
-
+export function buildPortraitPalette(theme, mode) {
+  const [empty, l1, l2, l3, l4] = theme.squares;
   if (mode === 'light') {
-    // Index 0 (darkest photo pixel) -> deep burgundy (darker than l4)
-    // Index 6 (brightest photo pixel) -> soft blush (l1)
-    const deepest = lerpColor(l4, '#180203', 0.42);
-    const stops = [deepest, l4, l3, l2, l1];
-    const shades = [];
-    for (let i = 0; i < 7; i++) {
-      const pos = (i / 6) * (stops.length - 1);
-      const idx = Math.floor(pos);
-      const frac = pos - idx;
-      shades.push(
-        idx >= stops.length - 1
-          ? stops[stops.length - 1]
-          : lerpColor(stops[idx], stops[idx + 1], frac)
-      );
-    }
-    return { empty, shades };
+    const deepest = lerpColor(l4, '#1E0B0C', 0.45);
+    return { empty, shades: sampleRamp([deepest, l4, l3, l2, l1], 7) };
   }
-
-  // Dark mode: flip the ramp direction relative to light mode so index 0 (darkest photo pixel)
-  // stays deep crimson (visibly distinct from empty square) and index 6 (brightest highlight)
-  // glows bright coral/red.
-  const deepDark = lerpColor(empty, l1, 0.72);
-  const brightPeak = lerpColor(l4, '#FFE6E4', 0.42);
-  const stops = [deepDark, l1, l2, l3, l4, brightPeak];
-  const shades = [];
-  for (let i = 0; i < 7; i++) {
-    const pos = (i / 6) * (stops.length - 1);
-    const idx = Math.floor(pos);
-    const frac = pos - idx;
-    shades.push(
-      idx >= stops.length - 1
-        ? stops[stops.length - 1]
-        : lerpColor(stops[idx], stops[idx + 1], frac)
-    );
-  }
-  return { empty, shades };
-}
-
-function colorDist(a, b) {
-  const dr = a[0] - b[0];
-  const dg = a[1] - b[1];
-  const db = a[2] - b[2];
-  return Math.sqrt(dr * dr + dg * dg + db * db);
+  // Dark: start at l1 (clearly visible against empty squares), end above l4.
+  const peak = lerpColor(l4, '#FFE4E2', 0.55);
+  return { empty, shades: sampleRamp([l1, l2, l3, l4, peak], 7) };
 }
 
 /**
- * Reads the user's photo, crops to the face region, segments out the plain background
- * as shade 0 (empty square), and quantizes the foreground face into 7 shades (1..7,
- * where 1 = darkest feature and 7 = brightest highlight).
+ * Reads the photo, crops a square around the face, removes the plain background
+ * (shade 0 = empty square) and maps the rest into 7 evenly-populated shades (1..7).
+ *
+ * crop: { centerX, centerY, size } as fractions of the image width/height
+ * (size is a fraction of the shorter side).
  */
-export async function buildPortraitGrid(photoPath, crop = {}, gridSize = 40) {
-  const image = sharp(photoPath).rotate();
-  const meta = await image.metadata();
-  const imgW = meta.width ?? 1000;
-  const imgH = meta.height ?? 1000;
+export async function buildPortraitGrid(photoPath, crop = {}, n = 40) {
+  const base = sharp(photoPath).rotate();
+  const meta = await base.metadata();
+  const W = meta.width;
+  const H = meta.height;
 
-  const cropSizeFrac = crop.size ?? 0.29;
-  const side = Math.min(
-    imgW,
-    imgH,
-    Math.max(64, Math.round(Math.min(imgW, imgH) * cropSizeFrac * (imgH / imgW > 1.2 ? 1.15 : 1)))
-  );
+  const side = Math.round(Math.min(W, H) * (crop.size ?? 0.3));
+  const left = Math.max(0, Math.min(W - side, Math.round((crop.centerX ?? 0.5) * W - side / 2)));
+  const top = Math.max(0, Math.min(H - side, Math.round((crop.centerY ?? 0.35) * H - side / 2)));
 
-  // Interpret x, y as top-left fractional coordinates of the square crop
-  const left = Math.max(
-    0,
-    Math.min(imgW - side, Math.round((crop.x ?? 0.27) * imgW))
-  );
-  const top = Math.max(
-    0,
-    Math.min(imgH - side, Math.round((crop.y ?? 0.215) * imgH))
-  );
+  const region = sharp(photoPath).rotate().extract({ left, top, width: side, height: side });
 
-  const { data } = await image
-    .extract({ left, top, width: side, height: side })
-    .resize(gridSize, gridSize, { kernel: sharp.kernel.lanczos3 })
-    .sharpen({ sigma: 0.8 })
-    .removeAlpha()
+  // Colour (for background detection) and contrast-enhanced grey (for shading).
+  const S = n * 4; // work at 4x, average down -> less noise
+  const color = await region.clone().resize(n, n, { kernel: 'lanczos3' }).removeAlpha().raw().toBuffer();
+  const grey = await region
+    .clone()
+    .resize(S, S, { kernel: 'lanczos3' })
+    .greyscale()
+    .resize(n, n, { kernel: 'lanczos3' })
+    .sharpen({ sigma: 0.6, m1: 0.5, m2: 1.5 })
     .raw()
-    .toBuffer({ resolveWithObject: true });
+    .toBuffer();
 
-  const pixels = [];
-  for (let y = 0; y < gridSize; y++) {
-    const row = [];
-    for (let x = 0; x < gridSize; x++) {
-      const idx = (y * gridSize + x) * 3;
-      const r = data[idx];
-      const g = data[idx + 1];
-      const b = data[idx + 2];
-      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-      row.push({ r, g, b, lum });
-    }
-    pixels.push(row);
-  }
+  const px = (x, y) => {
+    const i = (y * n + x) * 3;
+    const r = color[i];
+    const g = color[i + 1];
+    const b = color[i + 2];
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    return { r, g, b, lum: 0.299 * r + 0.587 * g + 0.114 * b, sat: max ? (max - min) / max : 0 };
+  };
 
-  // Sample background palette from upper-left and upper-right wall edges separately
-  // to handle left-to-right lighting gradients across plain walls.
-  const leftSamples = [];
-  const rightSamples = [];
-  for (let y = 0; y < 8; y++) {
-    for (let x = 0; x < 4; x++) {
-      leftSamples.push(pixels[y][x]);
-      rightSamples.push(pixels[y][gridSize - 1 - x]);
-    }
-  }
-  const avgColor = (arr) => [
-    arr.reduce((s, p) => s + p.r, 0) / arr.length,
-    arr.reduce((s, p) => s + p.g, 0) / arr.length,
-    arr.reduce((s, p) => s + p.b, 0) / arr.length,
-  ];
-  const bgLeft = avgColor(leftSamples);
-  const bgRight = avgColor(rightSamples);
-  const bgRefs = [bgLeft, bgRight];
+  // Background reference: average of the top rows.
+  const refs = [];
+  for (let y = 0; y < 3; y++) for (let x = 0; x < n; x++) refs.push(px(x, y));
+  refs.sort((a, b) => b.lum - a.lum);
+  const wall = refs.slice(0, Math.ceil(refs.length * 0.6));
+  const wr = wall.reduce((s, p) => s + p.r, 0) / wall.length;
+  const wg = wall.reduce((s, p) => s + p.g, 0) / wall.length;
+  const wb = wall.reduce((s, p) => s + p.b, 0) / wall.length;
 
-  // Flood-fill background from top and upper-side borders
-  const isBg = Array.from({ length: gridSize }, () =>
-    Array(gridSize).fill(false)
-  );
-  const queue = [];
-
-  const isInProtectedFaceCore = (x, y) => {
-    // Protect central face/eyes/smile oval so skin highlights or teeth never flood-fill
-    const nx = (x - gridSize * 0.45) / (gridSize * 0.16);
-    const ny = (y - gridSize * 0.43) / (gridSize * 0.23);
-    if (nx * nx + ny * ny <= 1.0) return true;
-    // Protect lower-center collar/shirt/suit area
-    if (y >= gridSize * 0.76 && Math.abs(x - gridSize * 0.47) <= gridSize * 0.34) {
-      return true;
-    }
+  const isSkin = (p) => p.r > p.g + 12 && p.r > p.b + 30 && p.lum < 200 && p.lum > 45;
+  const looksBg = (x, y) => {
+    const p = px(x, y);
+    // gold lettering: green close to red, blue far below green (skin has g-b small)
+    if (p.lum > 95 && p.g - p.b > 42 && p.r - p.g < 45) return true;
+    if (isSkin(p) && p.sat > 0.28) return false;
+    const d = Math.hypot(p.r - wr, p.g - wg, p.b - wb);
+    if (d < 55 && p.lum > 120) return true;
+    // gold lettering / bright flowers on the wall
+    if (p.lum > 115 && p.b < p.g - 10 && p.r - p.g < 40 && !isSkin(p)) return true;
+    if (p.lum > 170 && p.sat < 0.18) return true;
     return false;
   };
 
-  const looksLikeBackground = (x, y) => {
-    if (isInProtectedFaceCore(x, y)) return false;
-    const p = pixels[y][x];
-    // Warm skin has significantly higher R than G (r - g > 18) and darker/warmer tone than beige wall
-    const isLikelySkin = p.r - p.g > 20 && p.r - p.b > 35 && p.lum < 185;
-    if (isLikelySkin) return false;
-
-    const minDist = Math.min(
-      ...bgRefs.map((ref) => colorDist([p.r, p.g, p.b], ref))
-    );
-    // Match wall color gradient (bright beige/cream/light gray neutral wall)
-    const isNeutralBrightWall =
-      p.lum > 142 && Math.abs(p.r - p.g) < 22 && p.r - p.b < 36;
-    if (minDist < 62 && p.lum > 125) return true;
-    if (isNeutralBrightWall) return true;
-
-    // Gold/ochre wall sign fragments near top/upper-left outside the face core
-    const isGoldWallSign =
-      p.r > 115 && p.g > 95 && p.b < p.g - 15 && p.r - p.g < 36 && y < gridSize * 0.58;
-    if (isGoldWallSign) return true;
-
-    return false;
+  // Flood fill the background from the top edge and the upper sides.
+  const bg = Array.from({ length: n }, () => Array(n).fill(false));
+  const q = [];
+  const seed = (x, y) => {
+    if (!bg[y][x] && looksBg(x, y)) {
+      bg[y][x] = true;
+      q.push([x, y]);
+    }
   };
-
-  // Seed flood fill along top border and upper left/right borders
-  for (let x = 0; x < gridSize; x++) {
-    if (looksLikeBackground(x, 0)) {
-      isBg[0][x] = true;
-      queue.push([x, 0]);
-    }
+  for (let x = 0; x < n; x++) seed(x, 0);
+  for (let y = 0; y < n; y++) {
+    seed(0, y);
+    seed(n - 1, y);
   }
-  for (let y = 1; y < Math.floor(gridSize * 0.76); y++) {
-    if (looksLikeBackground(0, y)) {
-      isBg[y][0] = true;
-      queue.push([0, y]);
-    }
-    if (looksLikeBackground(gridSize - 1, y)) {
-      isBg[y][gridSize - 1] = true;
-      queue.push([gridSize - 1, y]);
-    }
-  }
-
-  const dirs = [
-    [1, 0],
-    [-1, 0],
-    [0, 1],
-    [0, -1],
-  ];
-  let head = 0;
-  while (head < queue.length) {
-    const [cx, cy] = queue[head++];
+  const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  for (let h = 0; h < q.length; h++) {
+    const [cx, cy] = q[h];
     for (const [dx, dy] of dirs) {
-      const nx = cx + dx;
-      const ny = cy + dy;
-      if (nx < 0 || ny < 0 || nx >= gridSize || ny >= gridSize) continue;
-      if (isBg[ny][nx]) continue;
-      if (looksLikeBackground(nx, ny)) {
-        isBg[ny][nx] = true;
-        queue.push([nx, ny]);
+      const x = cx + dx;
+      const y = cy + dy;
+      if (x >= 0 && y >= 0 && x < n && y < n) seed(x, y);
+    }
+  }
+
+  // Torso rows: the white shirt looks like the wall, so fill everything between the
+  // outermost body pixels (keeps collar + both shoulders attached to the head).
+  for (let y = Math.floor(n * 0.74); y < n; y++) {
+    let a = -1;
+    let b = -1;
+    for (let x = 0; x < n; x++) {
+      if (!bg[y][x]) {
+        if (a < 0) a = x;
+        b = x;
+      }
+    }
+    if (a >= 0 && a < n / 2 && b > n / 2) for (let x = a; x <= b; x++) bg[y][x] = false;
+  }
+
+  // Peel off the outline pixels that are mostly wall (hair/wall blend) in the head area.
+  for (let pass = 0; pass < 2; pass++) {
+    const copy = bg.map((r) => r.slice());
+    for (let y = 1; y < Math.floor(n * 0.72); y++) {
+      for (let x = 1; x < n - 1; x++) {
+        if (copy[y][x]) continue;
+        const touchesBg = dirs.some(([dx, dy]) => copy[y + dy][x + dx]);
+        const p = px(x, y);
+        if (touchesBg && p.lum > 120 && Math.hypot(p.r - wr, p.g - wg, p.b - wb) < 85) bg[y][x] = true;
       }
     }
   }
 
-  // Erase any wall-colored sign pixels in the upper-left corner outside the hair
-  for (let y = 0; y < Math.floor(gridSize * 0.36); y++) {
-    for (let x = 0; x < Math.floor(gridSize * 0.25); x++) {
-      const p = pixels[y][x];
-      if (!isBg[y][x] && p.lum > 105 && p.r > 110 && p.g > 85) {
-        isBg[y][x] = true;
-      }
-    }
-  }
-
-  // Keep only the primary foreground connected component (head + shoulders),
-  // automatically dropping any disconnected wall text/foliage clusters or stray dots.
-  const visited = Array.from({ length: gridSize }, () =>
-    Array(gridSize).fill(false)
-  );
-  const components = [];
-  for (let y = 0; y < gridSize; y++) {
-    for (let x = 0; x < gridSize; x++) {
-      if (isBg[y][x] || visited[y][x]) continue;
-      const comp = [];
-      const q = [[x, y]];
-      visited[y][x] = true;
-      let qi = 0;
-      while (qi < q.length) {
-        const [cx, cy] = q[qi++];
-        comp.push([cx, cy]);
+  // Keep only the biggest foreground blob (head + shoulders).
+  const seen = Array.from({ length: n }, () => Array(n).fill(false));
+  const blobs = [];
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      if (bg[y][x] || seen[y][x]) continue;
+      const blob = [[x, y]];
+      seen[y][x] = true;
+      for (let h = 0; h < blob.length; h++) {
+        const [cx, cy] = blob[h];
         for (const [dx, dy] of dirs) {
           const nx = cx + dx;
           const ny = cy + dy;
-          if (
-            nx < 0 ||
-            ny < 0 ||
-            nx >= gridSize ||
-            ny >= gridSize ||
-            isBg[ny][nx] ||
-            visited[ny][nx]
-          ) {
-            continue;
+          if (nx >= 0 && ny >= 0 && nx < n && ny < n && !bg[ny][nx] && !seen[ny][nx]) {
+            seen[ny][nx] = true;
+            blob.push([nx, ny]);
           }
-          visited[ny][nx] = true;
-          q.push([nx, ny]);
         }
       }
-      components.push(comp);
+      blobs.push(blob);
     }
   }
-  if (components.length > 1) {
-    components.sort((a, b) => b.length - a.length);
-    for (let i = 1; i < components.length; i++) {
-      for (const [cx, cy] of components[i]) {
-        isBg[cy][cx] = true;
+  blobs.sort((a, b) => b.length - a.length);
+  for (const blob of blobs.slice(1)) for (const [x, y] of blob) bg[y][x] = true;
+
+  // Fill small holes inside the figure (background pockets not connected to the edge).
+  // (Flood fill above only marks edge-connected background, so nothing to do here.)
+
+  // Smooth the outline: drop pixels with <=1 foreground neighbours, fill bg with >=3.
+  for (let pass = 0; pass < 2; pass++) {
+    const copy = bg.map((r) => r.slice());
+    for (let y = 1; y < n - 1; y++) {
+      for (let x = 1; x < n - 1; x++) {
+        const fg = dirs.filter(([dx, dy]) => !copy[y + dy][x + dx]).length;
+        if (!copy[y][x] && fg <= 1) bg[y][x] = true;
+        else if (copy[y][x] && fg >= 3) bg[y][x] = false;
       }
     }
   }
 
-  // Collect foreground luminances for percentile contrast stretch
-  const fgLums = [];
-  for (let y = 0; y < gridSize; y++) {
-    for (let x = 0; x < gridSize; x++) {
-      if (!isBg[y][x]) fgLums.push(pixels[y][x].lum);
+  // Shade mapping: blend of rank (equalised) and linear position so all 7 shades are used
+  // while keeping the natural light/dark relationships of the face.
+  const vals = [];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!bg[y][x]) vals.push(grey[y * n + x]);
+  vals.sort((a, b) => a - b);
+  const lo = vals[Math.floor(vals.length * 0.02)] ?? 0;
+  const hi = vals[Math.floor(vals.length * 0.98)] ?? 255;
+  const rank = (v) => {
+    let a = 0;
+    let b = vals.length;
+    while (a < b) {
+      const m = (a + b) >> 1;
+      if (vals[m] < v) a = m + 1;
+      else b = m;
     }
-  }
-  fgLums.sort((a, b) => a - b);
-  const pLow = fgLums[Math.floor(fgLums.length * 0.05)] ?? 20;
-  const pHigh = fgLums[Math.floor(fgLums.length * 0.95)] ?? 210;
-  const span = Math.max(1, pHigh - pLow);
+    return a / Math.max(1, vals.length - 1);
+  };
 
-  // Build 40x40 shade grid: 0 = empty background, 1..7 = darkest..lightest foreground
-  const grid = Array.from({ length: gridSize }, (_, y) =>
-    Array.from({ length: gridSize }, (_, x) => {
-      if (isBg[y][x]) return 0;
-      const norm = Math.max(0, Math.min(1, (pixels[y][x].lum - pLow) / span));
-      const curved = Math.pow(norm, 0.88);
-      const shade = 1 + Math.min(6, Math.floor(curved * 7));
-      return shade;
+  return Array.from({ length: n }, (_, y) =>
+    Array.from({ length: n }, (_, x) => {
+      if (bg[y][x]) return 0;
+      const v = grey[y * n + x];
+      const lin = Math.max(0, Math.min(1, (v - lo) / Math.max(1, hi - lo)));
+      const t = 0.55 * rank(v) + 0.45 * lin;
+      return 1 + Math.min(6, Math.floor(t * 7));
     })
   );
-
-  return grid;
 }
